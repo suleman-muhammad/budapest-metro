@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Play</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-screen" class="screen">
+        
+        <header id="game-hud">
+            <div>Player: <span id="hud-player-name"></span></div>
+            <div>Time: <span id="hud-timer">00:00</span></div>
+            <div>Round: <span id="hud-timer">1</span></div>
+            <div>Turns Left <span id="hud-timer">8</span></div>
+            <div>Current Line: <span id="hud-current-line">--</span></div>
+            <div>Total Score: <span id="hud-total-score">0</span></div>
+        </header>
+
+        <div id="game-content">
+            
+            <main id="game-board-container">
+                <svg id="segment-layer" preserveAspectRatio="none" viewBox="0 0 100 100">
+
+                </svg>
+                
+                <div id="game-board">
+                    
+                <!-- </div> <div id="danube"></div> -->
+            </main>
+
+            <aside id="game-controls">
+                <h3>Current Turn</h3>
+                <div id="card-display">
+                    <div class="card-placeholder" id="card-holder">
+                        ?
+                    </div>
+                </div>
+                <button id="draw-card-btn">Draw Station Card</button>
+                <button id="back-btn" style="display: None;">Main Menu</button>
+                <div id="errors-display"></div>
+
+                <h3>Scoring</h3>
+                <div id="errors-display"></div>
+                <div id="railway-score-display">
+                    <label>Railway Points (PP) </label>
+                    <div class="slider-track">
+                        <span style="background-color: crimson;">0</span><span>1</span><span>2</span><span>4</span><span>6</span>
+                        <span>8</span><span>11</span><span>14</span><span>17</span><span>21</span><span>25</span>
+                    </div>
+                </div>
+                
+                <h3>Current Round</h3>
+                <div id="round-score">
+                    <div>Districts (PK): <span id="score-pk">0</span></div>
+                    <div>Max in District (PM): <span id="score-pm">0</span></div>
+                    <div>Danube Crossings (PD): <span id="score-pd">0</span></div>
+                    <div><strong>Round Total (FP): <span id="score-fp">0</span></strong></div>
+                </div>
+            </aside>
+        </div>
+    </div>
+    <script src="gameplay.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budapest Metro - Rules</title>
+    
+    <style>
+        /* Basic Styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #2c2c2c;
+            color: #eee;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* The main content box */
+        .rules-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: #444;
+            border-radius: 10px;
+            padding: 25px 45px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #555;
+        }
+
+        /* Headings */
+        h2 {
+            font-size: 2.5rem;
+            color: #f5ec03; /* Yellow */
+            margin-top: 0;
+            border-bottom: 2px solid #f5ec03;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-top: 30px;
+        }
+        
+        h4 {
+            font-size: 1.2rem;
+            color: #f0f0f0;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 5px;
+        }
+
+        /* Text & Lists */
+        p, li {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #ddd;
+        }
+
+        ul, ol {
+            padding-left: 30px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: #f5ec03;
+            font-weight: 600;
+        }
+
+        /* Separator Line */
+        hr {
+            border: 0;
+            border-top: 1px solid #666;
+            margin: 30px 0;
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box; /* Makes padding work with 100% width */
+            padding: 20px 30px;
+            background-color: #f5ec03;
+            color: #111;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.3rem;
+            border-radius: 8px;
+            margin-top: 30px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .back-button:hover {
+            background-color: #fff;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="rules-container">
+
+        <h2>🚇 How to Play: Budapest Metro</h2>
+
+        <h3>🎯 The Objective</h3>
+        <p>
+            Your goal is to score the most points by building four metro lines (M1, M2, M3, and M4) across the city.
+            You score points by <strong>passing turns</strong> and by connecting to <strong>districts</strong> and
+            <strong>railway stations</strong> at the end of each round.
+        </p>
+
+        <hr>
+
+        <h3>🏁 Game Setup</h3>
+        <ol>
+            <li>When the game starts.</li>
+            <li>Your score is 0, and the game timer begins.</li>
+            <li>You hit the <strong>Draw Card</strong>button to start the round.</li>
+            <li>You will complete one line at a time, starting with M1, then M2 (Red), M3 (Blue), and M4 (Green).</li>
+        </ol>
+
+        <hr>
+
+        <h3>🕹️ Your Turn</h3>
+        <p>A "Round" consists of <strong>8 turns</strong>. On each turn, you have two choices:</p>
+        <ol>
+            <li><strong>Draw a Station Card</strong> (to build a line)</li>
+            <li><strong>Pass</strong> (to gain 1 point)</li>
+        </ol>
+
+        <h4>1. Draw a Card (Build a Line)</h4>
+        <p>This is the main action of the game. When you click "Draw Card":</p>
+        <ul>
+            <li>A station card (e.g., 'A', 'B', 'C', 'D', or 'Joker') is drawn. This determines what type of station you are allowed to build to.</li>
+            <li><strong>First Click:</strong> Must be a <strong>"Start Station."</strong> This is a station at one of the two ends of any line you already own (e.g., at the start of M1 or the end of M1).</li>
+            <li><strong>Second Click:</strong> Must be a new, unconnected station.</li>
+        </ul>
+        <p><strong>Building Rules:</strong> Your move is only valid if it follows these rules:</p>
+        <ul>
+            <li>✅ <strong>Card Rule:</strong> The station you are building <em>to</em> (your second click) <strong>must match the letter on the card you drew.</strong></li>
+            <li>✅ <strong>Angle Rule:</strong> The new line must be perfectly <strong>horizontal</strong>, <strong>vertical</strong>, or a <strong>45-degree diagonal</strong>.</li>
+            <li>✅ <strong>Length Rule:</strong> The line cannot be too long (it cannot cross more than 4 empty grid cells).</li>
+        </ul>
+
+        <h4>2. Pass (Don't Build)</h4>
+        <p>
+            If you can't make a valid move, or you don't want to, you can click <strong>Draw Card</strong> , and your turn is over.
+        </p>
+
+        <hr>
+
+        <h3>🏆 End of a Round & Scoring</h3>
+        <p>A round ends after 8 turns have been completed (8 cards drawn or turns passed). When the round ends, scoring automatically happens:</p>
+        <ol>
+            <li><strong>Districts (PK):</strong> The game checks how many different districts your <em>entire</em> metro system (all lines combined) has entered. You get points based on the "Districts" scoring table.</li>
+            <li><strong>Railway Points (PP):</strong> The game counts how many Railway Stations (MÁV/HÉV) your <em>entire</em> system is connected to. You get points based on the "Railway Points" table.</li>
+        </ol>
+        <p>Your score is updated, and a new 8-turn round begins for the next metro line.</p>
+
+        <hr>
+        
+        <h3>🎉 How to Win</h3>
+        <p>The game ends after you have completed all four rounds (M1, M2, M3, and M4). Your final "Total Score" is your high score!</p>
+
+        <hr>
+
+        <h3>💡 Key Rules & Special Cards</h3>
+        <ul>
+            <li><strong>Joker Station (Deák tér):</strong> The station with the purple <strong>?</strong> (ID 30) is a wildcard. You can connect to this station <strong>no matter what card you draw</strong>.</li>
+            <li><strong>Joker Card:</strong> If you draw a 'Joker' card, it's also a wildcard. You can use it to connect to <strong>any station type</strong> (A, B, C, or D).</li>
+            <li><strong>Line Crossing:</strong> Your lines are allowed to cross over each other without penalty.</li>
+        </ul>
+
+        <a href="index.html" class="back-button">Back to Main Menu</a>
+
+    </div>
+
+</body>
+</html>
